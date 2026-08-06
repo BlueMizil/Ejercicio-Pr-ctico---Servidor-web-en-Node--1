@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catálogo Netflix</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Catálogo de Películas y Series</h1>
+
+  <div class="botones">
+    <button id="btnPeliculas">Lista de peliculas</button>
+    <button id="btnSeries">Lista de series</button>
+  </div>
+
+  <div class="orden" id="controlesOrden" style="display:none;">
+    <label for="selectOrden">Ordenar por:</label>
+    <select id="selectOrden"></select>
+  </div>
+
+  <table id="tablaResultados">
+    <thead id="cabeceraTabla"></thead>
+    <tbody id="cuerpoTabla"></tbody>
+  </table>
+
+  <div class="formularios">
+    <form id="formPelicula">
+      <h2>Agregar nueva película</h2>
+      <input type="text" id="peliNombre" placeholder="Nombre" required />
+      <input type="text" id="peliDirector" placeholder="Director" required />
+      <input type="number" id="peliAnio" placeholder="Año" required />
+      <button type="submit">Agregar película</button>
+    </form>
+
+    <form id="formSerie">
+      <h2>Agregar nueva serie</h2>
+      <input type="text" id="serieNombre" placeholder="Nombre" required />
+      <input type="number" id="serieAnio" placeholder="Año estreno" required />
+      <input type="number" id="serieTemporadas" placeholder="Número de temporadas" required />
+      <button type="submit">Agregar serie</button>
+    </form>
+  </div>
+
+  <p id="mensaje"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
