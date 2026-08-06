@@ -1,10 +1,5 @@
-// app.js - Cliente web que consume la API REST del servidor (server.js)
-
 const URL_BASE = 'http://localhost:3000/catalogo';
 
-// Guardamos en memoria qué lista está activa ('peliculas' o 'series')
-// y los datos ya traídos, para poder reordenarlos sin volver a pedirlos
-// al servidor cada vez que el usuario cambia el criterio de orden.
 let tipoActivo = null;
 let datosActuales = [];
 
@@ -14,7 +9,6 @@ const controlesOrden = document.getElementById('controlesOrden');
 const selectOrden = document.getElementById('selectOrden');
 const mensaje = document.getElementById('mensaje');
 
-// Columnas disponibles para ordenar según el tipo de lista.
 const OPCIONES_ORDEN = {
   peliculas: [
     { valor: 'nombre', texto: 'Nombre' },
@@ -34,7 +28,6 @@ function mostrarMensaje(texto, esError = false) {
   setTimeout(() => (mensaje.textContent = ''), 3500);
 }
 
-// Pide al servidor la lista de películas o series (GET /catalogo?tipo=...)
 async function cargarLista(tipo) {
   try {
     const respuesta = await fetch(`${URL_BASE}?tipo=${tipo}`);
@@ -51,8 +44,6 @@ async function cargarLista(tipo) {
   }
 }
 
-// Llena el <select> con las columnas por las que se puede ordenar
-// según si la lista activa es de películas o de series.
 function llenarSelectorOrden(tipo) {
   controlesOrden.style.display = 'block';
   selectOrden.innerHTML = OPCIONES_ORDEN[tipo]
@@ -60,8 +51,6 @@ function llenarSelectorOrden(tipo) {
     .join('');
 }
 
-// Dibuja la tabla completa (cabecera + filas) usando datosActuales,
-// ya ordenado por el criterio elegido en el <select>.
 function renderizarTabla() {
   const criterio = selectOrden.value || OPCIONES_ORDEN[tipoActivo][0].valor;
 
@@ -101,7 +90,6 @@ function renderizarTabla() {
   }
 }
 
-// Envía un POST al servidor con los datos del formulario correspondiente.
 async function agregarItem(body) {
   const respuesta = await fetch(URL_BASE, {
     method: 'POST',
@@ -113,8 +101,6 @@ async function agregarItem(body) {
   return resultado;
 }
 
-// Envía un DELETE al servidor. El nombre y el tipo van como parámetros
-// en la URL, tal como lo pide la actividad.
 async function eliminarItem(nombre, tipo) {
   const respuesta = await fetch(`${URL_BASE}?tipo=${tipo}&nombre=${encodeURIComponent(nombre)}`, {
     method: 'DELETE',
@@ -123,8 +109,6 @@ async function eliminarItem(nombre, tipo) {
   if (!respuesta.ok) throw new Error(resultado.error || 'No se pudo eliminar');
   return resultado;
 }
-
-// --------------------- EVENTOS ---------------------
 
 document.getElementById('btnPeliculas').addEventListener('click', () => cargarLista('peliculas'));
 document.getElementById('btnSeries').addEventListener('click', () => cargarLista('series'));
@@ -165,9 +149,6 @@ document.getElementById('formSerie').addEventListener('submit', async (evento) =
   }
 });
 
-// Delegación de eventos: como las filas de la tabla se regeneran todo
-// el tiempo, escuchamos el click en el <tbody> (que sí existe siempre)
-// en vez de agregar un listener a cada botón "Eliminar" por separado.
 cuerpoTabla.addEventListener('click', async (evento) => {
   if (!evento.target.classList.contains('btnEliminar')) return;
   const { nombre, tipo } = evento.target.dataset;
